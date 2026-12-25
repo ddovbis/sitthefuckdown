@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <base href="{{base}}" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="{{description}}" />
+  <title>{{title}} · Sit the Fuck Down</title>
+  <link rel="icon" href="./favicon.svg?v=23" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=32" />
+</head>
+<body>
+  <main class="page lid" aria-labelledby="title">
+    <section class="hero">
+      {{header}}
+      <h1 id="title">{{title}}</h1>
+      <p class="subtitle">{{subtitle}}</p>
+      <button class="cta" id="pledge" type="button" data-done="{{done}}">{{cta}}</button>
+      <p class="microcopy" id="microcopy" aria-live="polite" data-thanks="{{thanks}}">{{hint}}</p>
+    </section>
+
+    <div class="cards">
+      {{cards}}
+    </div>
+
+    <section class="last-argument" aria-labelledby="last-title">
+      <div class="last-argument-content">
+        <div class="last-argument-copy">
+          <h2 id="last-title">{{heading}}</h2>
+          <p class="last-lead">{{lead}}</p>
+          <p>{{body}}</p>
+          <p>{{advice}}</p>
+          <p class="last-close"><strong>{{close}}</strong></p>
+        </div>
+        <figure class="last-argument-figure">
+          <img src="./plume-1200.webp"
+               srcset="./plume-600.webp 600w, ./plume-1200.webp 1200w"
+               sizes="(max-width: 582px) calc(100vw - 64px), (max-width: 800px) 518px, (max-width: 1152px) calc((100vw - 114px) * .46), 477px"
+               width="1200" height="800" loading="lazy" decoding="async" alt="{{alt}}" />
+          <figcaption>{{caption}}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <a class="ghost back-link" href="{{home}}"><span aria-hidden="true">←</span> {{back}}</a>
+    </footer>
+  </main>
+  <script src="./menu.js?v=1"></script>
+  <script src="./lid.js?v=1"></script>
+</body>
+</html>

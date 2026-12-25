@@ -12,6 +12,8 @@ external fonts, or build step.
 - English, Romanian, Russian and Hungarian translations.
 - Responsive layout with reduced-motion support.
 - Direct English `/`, Romanian `/ro`, Russian `/ru`, and Hungarian `/hu` links.
+- Illustrated follow-up at `/but-close-the-lid-when-flushing/`, also under
+  `/ro/`, `/ru/` and `/hu/`. The invitation and return link preserve the language.
 - Language picker updates the address, with `?lang=en|ro|ru|hu` compatibility.
 - Interactive pledge button and rotating localized slogans.
 - Branded PNG and SVG QR codes that open the selected language.
@@ -78,8 +80,10 @@ Explicit language paths take priority over saved preferences and query strings;
 the root URL is English unless it has a legacy `?lang=` override. The language
 picker changes the URL as well as the displayed copy and QR downloads.
 
-`public/index.html` is the page template. After editing it, run `npm run routes`
-(Windows: `.\scripts\run.ps1 routes`) to refresh the three language pages.
+`public/index.html` is the homepage template and provides the shared header.
+Edit the follow-up in `scripts/lid-template.html` and `scripts/lid.mjs`.
+Run `npm run routes` (Windows: `.\scripts\run.ps1 routes`) to refresh the
+three translated homepages and all four follow-up pages.
 Tests reject stale generated pages. Deploy only `public/`, including those
 directories; no server-side routing or production build is needed.
 

@@ -583,3 +583,41 @@ footer {
   .quote { padding: 24px 20px; }
   .quote p { font-size: 1.5rem; }
 }
+
+.next-step {
+  margin-top: 16px;
+  padding: clamp(26px, 4vw, 48px) 20px;
+  text-align: center;
+  text-wrap: balance;
+  border-radius: 30px;
+  border: 1px solid rgba(124,247,193,.26);
+  background: linear-gradient(120deg, rgba(104,232,255,.09), rgba(124,247,193,.12));
+}
+
+.next-step h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.65rem, 4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+.next-step a, .back-link {
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.next-step a { padding-inline: 22px; }
+.next-step a span:last-child { margin-left: .3em; }
+.back-link:hover { background: var(--card-strong); }
+.lid .hero { padding-bottom: 26px; }
+.lid .cta:disabled { cursor: default; transform: none; }
+.lid .card p { margin-bottom: 0; }
+.lid .card h2, .lid .microcopy, .lid figcaption { text-wrap: balance; }
+.lid .card p, .lid .last-argument-copy p { text-wrap: pretty; }
+.lid .last-argument-copy .last-close { text-wrap: balance; }
+.lid footer { padding-top: 10px; }
+@media (max-width: 800px) {
+  .next-step { border-radius: 24px; }
+}

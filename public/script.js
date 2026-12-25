@@ -1,6 +1,8 @@
 const translations = {
   en: {
     lang: 'en',
+    nextTitle: 'All done? Don’t flush yet.',
+    nextLink: 'Why close the lid first?',
     documentTitle: 'Sit the Fuck Down',
     languageCode: 'EN',
     languageToggleLabel: 'Change language',
@@ -68,6 +70,8 @@ const translations = {
   },
   ro: {
     lang: 'ro',
+    nextTitle: 'Gata? Stai, nu trage apa încă.',
+    nextLink: 'De ce să închizi mai întâi capacul?',
     documentTitle: 'Sit the Fuck Down',
     languageCode: 'RO',
     languageToggleLabel: 'Schimbă limba',
@@ -135,6 +139,8 @@ const translations = {
   },
   ru: {
     lang: 'ru',
+    nextTitle: 'Всё? Погоди смывать.',
+    nextLink: 'Зачем сначала закрывать крышку?',
     documentTitle: 'Sit the Fuck Down',
     languageCode: 'RU',
     languageToggleLabel: 'Сменить язык',
@@ -202,6 +208,8 @@ const translations = {
   },
   hu: {
     lang: 'hu',
+    nextTitle: 'Kész vagy? Még ne húzd le!',
+    nextLink: 'Miért hajtsd le előbb a fedelet?',
     documentTitle: 'Sit the Fuck Down',
     languageCode: 'HU',
     languageToggleLabel: 'Nyelvváltás',
@@ -274,10 +282,6 @@ const line = document.querySelector('#line');
 const more = document.querySelector('#more');
 const pledge = document.querySelector('#pledge');
 const microcopy = document.querySelector('#microcopy');
-const languageMenu = document.querySelector('#language-menu');
-const languageToggle = document.querySelector('#language-toggle');
-const languageCode = document.querySelector('#language-code');
-const languageOptions = document.querySelector('#language-options');
 const qrImage = document.querySelector('#qr-image');
 const qrPreviewLink = document.querySelector('#qr-preview-link');
 const qrPngDownload = document.querySelector('#qr-download-png');
@@ -341,8 +345,10 @@ function applyLanguage() {
     node.title = copy[node.dataset.i18nTitle];
   });
 
-  languageCode.textContent = copy.languageCode;
-  languageOptions.querySelectorAll('[data-lang]').forEach((button) => {
+  const home = currentLang === 'en' ? routeBasePath() : routeBasePath() + currentLang + '/';
+  document.querySelector('.next-step a').href = home + 'but-close-the-lid-when-flushing/';
+  document.querySelector('#language-code').textContent = copy.languageCode;
+  document.querySelector('#language-options').querySelectorAll('[data-lang]').forEach((button) => {
     button.classList.toggle('active', button.dataset.lang === currentLang);
   });
 
@@ -388,8 +394,8 @@ function selectLanguage(lang, { updateUrl = false, persist = false } = {}) {
     try { localStorage.setItem('stfd-language', currentLang); } catch {}
   }
   pledged = false;
-  languageMenu.classList.remove('open');
-  languageToggle.setAttribute('aria-expanded', 'false');
+  document.querySelector('#language-menu').classList.remove('open');
+  document.querySelector('#language-toggle').setAttribute('aria-expanded', 'false');
   if (updateUrl) {
     const root = routeBasePath();
     const route = currentLang === 'en' ? root : `${root}${currentLang}/`;
@@ -405,29 +411,7 @@ pledge.addEventListener('click', () => {
   microcopy.textContent = copy.pledges[Math.floor(Math.random() * copy.pledges.length)];
   pledge.textContent = copy.pledgeDone;
 });
-languageToggle.addEventListener('click', () => {
-  const isOpen = languageMenu.classList.toggle('open');
-  languageToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
-languageOptions.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-lang]');
-  if (!button) return;
-  selectLanguage(button.dataset.lang, { updateUrl: true, persist: true });
-});
-
+setupLanguageMenu(lang => selectLanguage(lang, { updateUrl: true, persist: true }));
 window.addEventListener('popstate', () => selectLanguage(languageFromLocation()));
-
-document.addEventListener('click', (event) => {
-  if (languageMenu.contains(event.target)) return;
-  languageMenu.classList.remove('open');
-  languageToggle.setAttribute('aria-expanded', 'false');
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') return;
-  languageMenu.classList.remove('open');
-  languageToggle.setAttribute('aria-expanded', 'false');
-});
 
 applyLanguage();

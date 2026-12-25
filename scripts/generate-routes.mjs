@@ -1,3 +1,4 @@
+import { lidCopy, renderLid } from './lid.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -23,6 +24,16 @@ for (const [lang, description] of Object.entries(descriptions)) {
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
     .replace('<head>', '<head>\n  <base href="../" />');
 
+  await emit(outputPath, routeHtml.replace('href="./but-close', `href="./${lang}/but-close`));
+}
+
+const template = await readFile(new URL('./lid-template.html', import.meta.url), 'utf8');
+for (const lang of Object.keys(lidCopy)) {
+  const output = join(publicRoot, lang === 'en' ? '' : lang, 'but-close-the-lid-when-flushing', 'index.html');
+  await emit(output, renderLid(template.replace(/\r\n/g, '\n'), source, lang));
+}
+
+async function emit(outputPath, routeHtml) {
   if (checkOnly) {
     let existing;
     try {
@@ -30,16 +41,16 @@ for (const [lang, description] of Object.entries(descriptions)) {
     } catch {
       console.error(`Missing generated route: ${outputPath}`);
       process.exitCode = 1;
-      continue;
+      return;
     }
     if (existing !== routeHtml) {
       console.error(`Stale generated route: ${outputPath}`);
       process.exitCode = 1;
     }
-    continue;
+    return;
   }
 
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, routeHtml, 'utf8');
-  console.log(`Generated /${lang}/`);
+  console.log(`Generated ${outputPath}`);
 }

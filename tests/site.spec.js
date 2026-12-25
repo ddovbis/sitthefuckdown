@@ -309,12 +309,17 @@ test('works under a project-site subpath', async ({ page }) => {
   await illustration.scrollIntoViewIfNeeded();
   await expect.poll(() => illustration.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('.qr-frame img')).toBeVisible();
-  expect(await page.locator('.qr-frame img').evaluate(image => image.naturalWidth > 0)).toBe(true);
+  await expect.poll(() => page.locator('.qr-frame img').evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
   expect(await page.locator('link[rel="icon"]').evaluate(async link => {
     const image = new Image();
     image.src = link.href;
     await image.decode();
     return image.naturalWidth > 0 && image.naturalHeight > 0;
   })).toBe(true);
+  await page.locator('.next-step a').click();
+  await expect(page).toHaveURL('/sitthefuckdown/hu/but-close-the-lid-when-flushing/');
+  await expect(page.locator('h1')).toHaveText('Hajtsd le a fedelet');
+  await page.locator('.back-link').click();
+  await expect(page).toHaveURL('/sitthefuckdown/hu/');
   expect(failures).toEqual([]);
 });

@@ -26,7 +26,7 @@ export function createStaticServer() {
       return;
     }
 
-    if (/^\/(ro|ru|hu)$/.test(pathname)) {
+    if (/^\/(ro|ru|hu)$/.test(pathname) || /^\/(?:(?:ro|ru|hu)\/)?but-close-the-lid-when-flushing$/.test(pathname)) {
       response.writeHead(301, { Location: `${pathname}/${search}` }).end();
       return;
     }
