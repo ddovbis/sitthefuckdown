@@ -298,8 +298,7 @@ test('works under a project-site subpath', async ({ page }) => {
   await page.route('**/sitthefuckdown/**', async route => {
     const url = new URL(route.request().url());
     url.pathname = url.pathname.replace(/^\/sitthefuckdown\//, '/');
-    const response = await route.fetch({ url: url.href });
-    await route.fulfill({ response });
+    await route.continue({ url: url.href });
   });
   const failures = [];
   page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });
