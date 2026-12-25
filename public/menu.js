@@ -10,7 +10,8 @@ function setupLanguageMenu(onLanguageChange) {
 
   languageOptions.addEventListener('click', (event) => {
     const button = event.target.closest('[data-lang]');
-    if (!button) return;
+    if (!button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     languageMenu.classList.remove('open');
     languageToggle.setAttribute('aria-expanded', 'false');
     onLanguageChange(button.dataset.lang);

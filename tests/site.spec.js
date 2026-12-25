@@ -17,7 +17,7 @@ for (const [lang, copy] of Object.entries(languages)) {
     const failures = [];
     page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });
     await page.goto(`/?lang=${lang}`);
-    await expect(page).toHaveTitle('Sit the Fuck Down');
+    await expect(page).toHaveTitle(/^Sit the Fuck Down – .+/);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('h1')).toHaveText('Sit the Fuck Down');
     await expect(page.locator('.contribution a')).toHaveAttribute('href', 'https://github.com/ddovbis/sitthefuckdown');

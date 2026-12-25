@@ -424,7 +424,8 @@ footer {
   pointer-events: auto;
 }
 
-.language-options button {
+.language-options a {
+  text-decoration: none;
   appearance: none;
   border: 0;
   cursor: pointer;
@@ -441,8 +442,8 @@ footer {
   text-align: left;
 }
 
-.language-options button:hover,
-.language-options button.active {
+.language-options a:hover,
+.language-options a.active {
   background: rgba(255,255,255,.12);
 }
 
@@ -620,4 +621,14 @@ footer {
 .lid footer { padding-top: 10px; }
 @media (max-width: 800px) {
   .next-step { border-radius: 24px; }
+}
+
+@media (scripting: none) {
+  .language-menu:focus-within .language-options, .language-menu:hover .language-options {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  #pledge, #microcopy, #more { display: none; }
 }

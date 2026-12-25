@@ -1,6 +1,7 @@
 export const lidCopy = {
   en: {
     title: 'Close the Lid',
+    documentTitle: 'Why Close the Toilet Lid Before Flushing?',
     subtitle: 'Before you flush. Timing is everything.',
     description: 'Why close the toilet lid before flushing? A small favour for everyone who breathes in here.',
     badge: 'Bathroom diplomacy II',
@@ -25,6 +26,7 @@ export const lidCopy = {
   },
   ro: {
     title: 'Închide capacul',
+    documentTitle: 'De ce să închizi capacul înainte să tragi apa?',
     subtitle: 'Înainte să tragi apa. Contează ordinea.',
     description: 'De ce să închizi capacul înainte să tragi apa? Un mic gest pentru toți cei care respiră aici.',
     badge: 'Diplomație la baie II',
@@ -49,6 +51,7 @@ export const lidCopy = {
   },
   ru: {
     title: 'Закрой крышку',
+    documentTitle: 'Зачем закрывать крышку унитаза перед смывом?',
     subtitle: 'До того, как смоешь. Порядок важен.',
     description: 'Зачем закрывать крышку унитаза перед смывом? Ради всех, кто здесь дышит.',
     badge: 'Туалетная дипломатия II',
@@ -73,6 +76,7 @@ export const lidCopy = {
   },
   hu: {
     title: 'Hajtsd le a fedelet',
+    documentTitle: 'Miért hajtsd le a vécé fedelét öblítés előtt?',
     subtitle: 'Mielőtt lehúzod a vécét. A sorrend számít.',
     description: 'Miért hajtsd le a vécé fedelét öblítés előtt? Azok kedvéért, akik itt levegőt vesznek.',
     badge: 'Vécédiplomácia II',
@@ -97,27 +101,17 @@ export const lidCopy = {
   },
 };
 
-const menuLabels = {
-  en: ['Change language', 'Language selector'],
-  ro: ['Schimbă limba', 'Selector de limbă'],
-  ru: ['Сменить язык', 'Выбор языка'],
-  hu: ['Nyelvváltás', 'Nyelvválasztó'],
-};
-
 const references = [
   'https://pmc.ncbi.nlm.nih.gov/articles/PMC9292268/',
   'https://pubmed.ncbi.nlm.nih.gov/41086947/',
 ];
 
-export function renderLid(template, homepage, lang) {
+export function renderLid(template, homepage, lang, seo) {
   const copy = lidCopy[lang];
-  const [toggle, menu] = menuLabels[lang];
   const header = homepage.match(/<div class="hero-top">[\s\S]*?(?=\s*<h1)/)[0]
-    .replace('aria-label="Change language"', `aria-label="${toggle}"`)
-    .replace('aria-label="Language selector"', `aria-label="${menu}"`)
-    .replace('aria-hidden="true">EN', `aria-hidden="true">${lang.toUpperCase()}`)
-    .replace('Bathroom diplomacy', copy.badge)
-    .replace(/ data-i18n[^=]*="[^"]*"/g, '');
+    .replace(/ data-i18n="badge">[^<]*/, '>' + copy.badge)
+    .replace(/ data-i18n[^=]*="[^"]*"/g, '')
+    .replace(/href="(\.\/[^"]*)"/g, 'href="$1but-close-the-lid-when-flushing/"');
 
   const icons = ['🦠', '🫁', '💧'];
   const cards = copy.cards.map(([title, text], i) => {
@@ -133,7 +127,7 @@ export function renderLid(template, homepage, lang) {
   }).join('\n      ');
 
   const values = {
-    ...copy, lang, header, cards,
+    ...copy, seo, lang, header, cards,
     base: lang === 'en' ? '../' : '../../',
     home: lang === 'en' ? './' : `./${lang}/`,
   };

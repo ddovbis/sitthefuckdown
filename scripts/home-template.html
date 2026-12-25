@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>{{base}}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="{{description}}" />
+  <title>{{documentTitle}}</title>
+  {{seo}}
+  <link rel="icon" href="./favicon.svg?v=23" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=33" />
+</head>
+<body>
+  <main class="page" aria-labelledby="title">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="page-tools">
+          <div class="language-menu" id="language-menu">
+            <button class="language-toggle" id="language-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{{languageToggleLabel}}" data-i18n-aria-label="languageToggleLabel">
+              <span id="language-code" aria-hidden="true">{{languageCode}}</span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="language-options" id="language-options" role="menu" aria-label="{{languageMenuLabel}}" data-i18n-aria-label="languageMenuLabel">
+              <a role="menuitem" data-lang="en" lang="en" href="{{enUrl}}"><span>EN</span> English</a>
+              <a role="menuitem" data-lang="ro" lang="ro" href="{{roUrl}}"><span>RO</span> Română</a>
+              <a role="menuitem" data-lang="ru" lang="ru" href="{{ruUrl}}"><span>RU</span> Русский</a>
+              <a role="menuitem" data-lang="hu" lang="hu" href="{{huUrl}}"><span>HU</span> Magyar</a>
+            </div>
+          </div>
+        </div>
+        <div class="badge" data-i18n="badge">{{badge}}</div>
+      </div>
+
+      <div class="throne" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="toilet">🚽</div>
+        <div class="sparkle s1">✦</div>
+        <div class="sparkle s2">✧</div>
+        <div class="sparkle s3">✦</div>
+      </div>
+
+      <h1 id="title" data-i18n="title">{{title}}</h1>
+      <p class="subtitle" data-i18n="subtitle">{{subtitle}}</p>
+
+      <button class="cta" id="pledge" type="button" data-i18n="cta">{{cta}}</button>
+
+      <p class="microcopy" id="microcopy" data-i18n="microcopy">{{microcopy}}</p>
+    </section>
+
+    <section class="cards" aria-label="{{cardsLabel}}" data-i18n-aria-label="cardsLabel">
+      <article class="card">
+        <div class="card-heading">
+          <span class="icon">🎯</span>
+          <h2 data-i18n="card1Title">{{card1Title}}</h2>
+        </div>
+        <p data-i18n="card1Text">{{card1Text}}</p>
+      </article>
+
+      <article class="card">
+        <div class="card-heading">
+          <span class="icon">🫧</span>
+          <h2 data-i18n="card2Title">{{card2Title}}</h2>
+        </div>
+        <p><span data-i18n="card2Text">{{card2Text}}</span> <span class="medical-references"><a href="https://pubmed.ncbi.nlm.nih.gov/25051345/" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="medicalSource1" data-i18n-title="medicalSource1" aria-label="{{medicalSource1}}" title="{{medicalSource1}}">[1]</a> <a href="https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/definition-facts" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="medicalSource2" data-i18n-title="medicalSource2" aria-label="{{medicalSource2}}" title="{{medicalSource2}}">[2]</a></span></p>
+      </article>
+
+      <article class="card">
+        <div class="card-heading">
+          <span class="icon" data-i18n="card3Icon">{{card3Icon}}</span>
+          <h2 data-i18n="card3Title">{{card3Title}}</h2>
+        </div>
+        <p data-i18n="card3Text">{{card3Text}}</p>
+      </article>
+    </section>
+
+    <section class="facts">
+      <h2 data-i18n="factsTitle">{{factsTitle}}</h2>
+      <ul>
+        <li data-i18n="fact1">{{fact1}}</li>
+        <li data-i18n="fact2">{{fact2}}</li>
+        <li data-i18n="fact3">{{fact3}}</li>
+        <li data-i18n="fact4">{{fact4}}</li>
+        <li data-i18n="fact5">{{fact5}}</li>
+      </ul>
+    </section>
+
+    <section class="last-argument" aria-labelledby="last-title">
+      <div class="last-argument-content">
+        <div class="last-argument-copy">
+          <h2 id="last-title" data-i18n="lastTitle">{{lastTitle}}</h2>
+          <p class="last-lead" data-i18n="lastLead">{{lastLead}}</p>
+          <p data-i18n="lastBody">{{lastBody}}</p>
+          <p data-i18n="lastCleanup">{{lastCleanup}}</p>
+          <p data-i18n="lastAppeal">{{lastAppeal}}</p>
+          <p class="last-close"><strong data-i18n="lastClose">{{lastClose}}</strong></p>
+        </div>
+        <figure class="last-argument-figure">
+          <img src="./splashback-1200.webp"
+               srcset="./splashback-600.webp 600w, ./splashback-1200.webp 1200w"
+               sizes="(max-width: 582px) calc(100vw - 64px), (max-width: 800px) 518px, (max-width: 1152px) calc((100vw - 116px) * .46), 477px"
+               width="1200" height="800" loading="lazy" decoding="async"
+               alt="{{lastImageAlt}}"
+               data-i18n-alt="lastImageAlt" />
+          <figcaption data-i18n="lastCaption">{{lastCaption}}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="qr-card" aria-labelledby="qr-title">
+      <div>
+        <h2 id="qr-title" data-i18n="qrTitle">{{qrTitle}}</h2>
+        <p data-i18n="qrText">{{qrText}}</p>
+        <div class="qr-downloads" role="group" aria-label="{{qrDownloadsLabel}}" data-i18n-aria-label="qrDownloadsLabel">
+          <a class="qr-link" id="qr-download-png" data-qr-format="png" href="./{{qr}}.png" download data-i18n="qrDownload">{{qrDownload}}</a>
+          <a class="qr-link qr-link-secondary" id="qr-download-svg" data-qr-format="svg" href="./{{qr}}.svg" download data-i18n="qrDownloadSvg">{{qrDownloadSvg}}</a>
+        </div>
+      </div>
+      <a class="qr-frame" id="qr-preview-link" href="./{{qr}}.png" download aria-label="{{qrPreviewLabel}}" data-i18n-aria-label="qrPreviewLabel">
+        <img id="qr-image" src="./{{qr}}.png" width="984" height="984" loading="lazy" decoding="async" alt="{{qrImageAlt}}" data-i18n-alt="qrImageAlt" />
+      </a>
+    </section>
+
+    <section class="quote" aria-live="polite">
+      <p id="line">“{{slogan}}”</p>
+      <button class="ghost" id="more" type="button" data-i18n="more">{{more}}</button>
+    </section>
+
+    <section class="next-step" aria-labelledby="next-title">
+      <h2 id="next-title" data-i18n="nextTitle">{{nextTitle}}</h2>
+      <a class="cta" href="{{home}}but-close-the-lid-when-flushing/"><span data-i18n="nextLink">{{nextLink}}</span> <span aria-hidden="true">→</span></a>
+    </section>
+
+    <footer>
+      <p class="contribution"><span data-i18n="footer">{{footer}}</span> <span class="source-reference"><span data-i18n="contribution">{{contribution}}</span> <a href="https://github.com/ddovbis/sitthefuckdown" target="_blank" rel="noopener noreferrer">GitHub</a>.</span></p>
+      <p class="small" data-i18n="medical">{{medical}}</p>
+    </footer>
+  </main>
+
+  <script src="./menu.js?v=2"></script>
+  <script src="./copy.js?v=1"></script>
+  <script src="./script.js?v=37"></script>
+</body>
+</html>

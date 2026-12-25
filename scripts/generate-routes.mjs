@@ -1,37 +1,73 @@
-import { lidCopy, renderLid } from './lid.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { siteConfig } from './site-config.mjs';
+import { translations } from './home-copy.mjs';
+import { renderLid } from './lid.mjs';
 
 const publicRoot = fileURLToPath(new URL('../public/', import.meta.url));
-const sourcePath = join(publicRoot, 'index.html');
-const descriptions = {
-  ro: 'Un mic manifest pentru băi mai curate.',
-  ru: 'Небольшой манифест за чистоту в туалете.',
-  hu: 'Egy kis kiáltvány a tisztább mosdókért.',
-};
 const checkOnly = process.argv.includes('--check');
-const source = (await readFile(sourcePath, 'utf8')).replace(/\r\n/g, '\n');
+const languages = Object.keys(translations);
+const slug = 'but-close-the-lid-when-flushing/';
+const prefix = lang => lang === 'en' ? '' : lang + '/';
+const url = (lang, path) => new URL(prefix(lang) + path, siteConfig.url).href;
+const urls = [];
 
-if (!source.includes('<html lang="en">') || !source.includes('<head>')) {
-  throw new Error('The canonical public/index.html must contain <html lang="en"> and <head>.');
+function metadata(lang, path) {
+  const canonical = url(lang, path);
+  urls.push(canonical);
+  const links = [`<link rel="canonical" href="${canonical}" />`];
+  for (const code of [...languages, 'x-default']) {
+    const target = url(code === 'x-default' ? 'en' : code, path);
+    links.push(`<link rel="alternate" hreflang="${code}" href="${target}" />`);
+  }
+  if (!path) {
+    const site = {
+      '@context': 'https://schema.org', '@type': 'WebSite',
+      name: 'Sit the Fuck Down', alternateName: 'sitthefuckdown',
+      url: siteConfig.url, inLanguage: languages,
+    };
+    links.push(`<script type="application/ld+json">${JSON.stringify(site)}</script>`);
+  }
+  return links.join('\n  ');
 }
 
-for (const [lang, description] of Object.entries(descriptions)) {
-  const outputPath = join(publicRoot, lang, 'index.html');
-  const routeHtml = source
-    .replace('<html lang="en">', `<html lang="${lang}">`)
-    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
-    .replace('<head>', '<head>\n  <base href="../" />');
-
-  await emit(outputPath, routeHtml.replace('href="./but-close', `href="./${lang}/but-close`));
+async function template(name) {
+  return (await readFile(new URL(name, import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
+}
+const homeTemplate = await template('home-template.html');
+const lidTemplate = await template('lid-template.html');
+const menu = Object.fromEntries(languages.map(code => [code + 'Url', './' + prefix(code)]));
+for (const [lang, copy] of Object.entries(translations)) {
+  const values = {
+    ...copy, ...menu, home: './' + prefix(lang), slogan: copy.slogans[0],
+    qr: 'sitthefuckdown-qr' + (lang === 'en' ? '' : '-' + lang),
+  };
+  const home = homeTemplate
+    .replace('{{base}}', lang === 'en' ? '' : '\n  <base href="../" />')
+    .replace('{{seo}}', metadata(lang, ''))
+    .replace(/{{(\w+)}}/g, (_, key) => {
+      if (typeof values[key] !== 'string') throw new Error(`Missing ${lang}.${key}`);
+      return values[key].replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+    });
+  const dir = join(publicRoot, prefix(lang));
+  await emit(join(dir, 'index.html'), home);
+  await emit(join(dir, slug, 'index.html'), renderLid(lidTemplate, home, lang, metadata(lang, slug)));
 }
 
-const template = await readFile(new URL('./lid-template.html', import.meta.url), 'utf8');
-for (const lang of Object.keys(lidCopy)) {
-  const output = join(publicRoot, lang === 'en' ? '' : lang, 'but-close-the-lid-when-flushing', 'index.html');
-  await emit(output, renderLid(template.replace(/\r\n/g, '\n'), source, lang));
-}
+await emit(join(publicRoot, 'copy.js'), `// Generated from scripts/home-copy.mjs
+const translations = ${JSON.stringify(translations, null, 2)};
+`);
+await emit(join(publicRoot, 'robots.txt'), `User-agent: *
+Allow: /
+
+Sitemap: ${siteConfig.url}sitemap.xml
+`);
+await emit(join(publicRoot, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(href => '  <url><loc>' + href + '</loc></url>').join('\n')}
+</urlset>
+`);
 
 async function emit(outputPath, routeHtml) {
   if (checkOnly) {

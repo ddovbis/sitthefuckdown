@@ -80,10 +80,12 @@ Explicit language paths take priority over saved preferences and query strings;
 the root URL is English unless it has a legacy `?lang=` override. The language
 picker changes the URL as well as the displayed copy and QR downloads.
 
-`public/index.html` is the homepage template and provides the shared header.
+Edit the homepage and shared header in `scripts/home-template.html` and the
+translations in `scripts/home-copy.mjs`.
 Edit the follow-up in `scripts/lid-template.html` and `scripts/lid.mjs`.
 Run `npm run routes` (Windows: `.\scripts\run.ps1 routes`) to refresh the
-three translated homepages and all four follow-up pages.
+eight static pages, browser copy, robots.txt and sitemap.xml. The generator
+uses the canonical origin from `config/site.json` for search metadata.
 Tests reject stale generated pages. Deploy only `public/`, including those
 directories; no server-side routing or production build is needed.
 
